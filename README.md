@@ -9,11 +9,12 @@ Personal homepage of **Dilzat Azat** ([dilzat.com](https://dilzat.com/)), built 
 
 ```text
 _data/home.yml          Single source of truth for homepage content
-_layouts/               Minimal HTML layouts (home, homepage, compress)
+_layouts/               Minimal HTML layouts (home, homepage)
 _includes/              Head metadata, SEO / Open Graph / JSON-LD
 _pages/                 Homepage (about.md -> /) and 404.md
 assets/css/home.css     Warm editorial stylesheet with light/dark themes
-images/home/            WebP portrait, project previews, and USTC emblem
+assets/fonts/           Self-hosted Inter & Newsreader WOFF2 Latin fonts
+images/home/            WebP portrait, project showcases, and theme-paired SVG/WebP marks
 _config.yml             Jekyll configuration
 CNAME                   Custom domain (dilzat.com)
 ```

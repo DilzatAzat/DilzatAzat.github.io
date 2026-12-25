@@ -13,7 +13,6 @@ profile:
   primary_email: "rolanddilzat@gmail.com"
   secondary_email: "dilzat@mail.ustc.edu.cn"
   github_url: "https://github.com/DilzatAzat"
-  github_handle: "DilzatAzat"
 
 experience:
   - org: "VAST (Tripo AI)"
@@ -46,7 +45,7 @@ projects:
     subtitle: "Desktop vocabulary tool for reading English academic papers"
     credit_self: "Dilzat Azat"
     credit_rest: ", author and maintainer"
-    description: "Built in Rust for Windows and macOS with an offline dictionary of 6,300+ academic words, optional contextual definitions via OpenAI, Claude, or Gemini, SQLite sentence storage, FSRS-5 review, and Obsidian/Anki export."
+    description: "Built in Rust for Windows and macOS with an offline dictionary of 6,300+ academic words, optional contextual definitions via OpenAI, Claude, or Gemini, SQLite sentence storage, FSRS‑5 review, and Obsidian/Anki export."
     links:
       - type: "website"
         label: "Project"
@@ -64,14 +63,14 @@ projects:
     image_alt: "Peture preview showing the mobile home screen alongside AI Care Assistant, Health Passport, Daily Wellness, and Growth & Memories cards"
     subtitle: "AI pet care and digital health records"
     credit_self: "Dilzat Azat"
-    credit_rest: ", co-founder · Supported by USTC Eagle Fund"
+    credit_rest: ", co-founder · Supported by USTC Eagle Fund"
     description: "Brings AI care consultation, structured health passports, vaccination and medication reminders, growth journals, and pet photo generation into one product."
     links:
       - type: "website"
-        label: "Website"
+        label: "Project"
         url: "https://peturezchs.github.io/"
       - type: "repo"
-        label: "GitHub"
+        label: "Code"
         url: "https://github.com/PetureZCHS"
 
 education:

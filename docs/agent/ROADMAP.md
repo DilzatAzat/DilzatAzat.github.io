@@ -1,5 +1,7 @@
 # Project Roadmap
 
+> **Note (2026-12-25):** The legacy AcademicPages + Learn course architecture tracked below was retired on 2026-12-24/25 per explicit user request and replaced with the minimal, English-only warm editorial personal homepage at [`dilzat.com`](https://dilzat.com/). All historical tasks below are archived as completed.
+
 Ordered backlog for the personal site and Learn area. Work on one bounded task at a time.
 
 Status values: `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`.

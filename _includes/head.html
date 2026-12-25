@@ -33,16 +33,14 @@
 {% if page.url == '/' %}
 <link rel="preload" as="image" href="{{ site.data.home.profile.portrait | relative_url }}" type="image/webp">
 {% endif %}
+<link rel="preload" as="font" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="{{ '/assets/fonts/newsreader-normal-500.woff2' | relative_url }}" type="font/woff2" crossorigin>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-
-<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=11">
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=12">
 
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png?v=2' | relative_url }}">
-<link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=2' | relative_url }}">
+<link rel="icon" href="{{ '/images/favicon.ico?v=2' | relative_url }}" sizes="any">
 <link rel="icon" type="image/png" href="{{ '/images/favicon-32x32.png?v=2' | relative_url }}" sizes="32x32">
 <link rel="icon" type="image/png" href="{{ '/images/favicon-192x192.png?v=2' | relative_url }}" sizes="192x192">
+<link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=3' | relative_url }}" sizes="any">
 <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
-<link rel="icon" href="{{ '/images/favicon.ico?v=2' | relative_url }}">

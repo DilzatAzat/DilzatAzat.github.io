@@ -85,9 +85,6 @@ layout: home
             {% endif %}
           </div>
           <p class="entry-row__role">{{ item.role | escape }}</p>
-          {% if item.summary %}
-          <p class="entry-row__summary">{{ item.summary | escape }}</p>
-          {% endif %}
         </div>
       </article>
       {% endfor %}
@@ -103,7 +100,7 @@ layout: home
     <div class="project-list">
       {% for project in h.projects %}
       <article class="work" aria-labelledby="work-{{ project.id }}">
-        <a class="work-media" href="{{ project.primary_url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <div class="work-media">
           <img
             src="{{ project.image | relative_url }}"
             alt="{{ project.image_alt | escape }}"
@@ -112,7 +109,7 @@ layout: home
             loading="lazy"
             decoding="async"
           >
-        </a>
+        </div>
 
         <div class="work-head">
           <div class="work-title">
@@ -155,8 +152,8 @@ layout: home
       {% for edu in h.education %}
       <div class="edu-block">
         <div class="org-mark org-mark--seal" aria-hidden="true">
-          <img class="theme-img--light" src="{{ edu.emblem_light | relative_url }}?v=2" alt="" width="68" height="68" loading="lazy">
-          <img class="theme-img--dark" src="{{ edu.emblem_dark | default: edu.emblem_light | relative_url }}?v=2" alt="" width="68" height="68" loading="lazy">
+          <img class="theme-img--light" src="{{ edu.emblem_light | relative_url }}?v=3" alt="" width="68" height="68" loading="lazy">
+          <img class="theme-img--dark" src="{{ edu.emblem_dark | default: edu.emblem_light | relative_url }}?v=3" alt="" width="68" height="68" loading="lazy">
         </div>
         <div class="edu-block__content">
           <h3 class="edu-block__school">{{ edu.school | escape }}</h3>
@@ -288,23 +285,6 @@ layout: home
       setActiveNav(currentId);
     }
 
-    navLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        pinnedNavId = link.getAttribute('data-nav');
-        syncHeaderHeight();
-        setActiveNav(pinnedNavId);
-      });
-    });
-
-    ['wheel', 'touchstart'].forEach(function (evt) {
-      window.addEventListener(evt, function () { pinnedNavId = null; }, { passive: true });
-    });
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
-        pinnedNavId = null;
-      }
-    });
-
     var spyTicking = false;
     function scheduleSpy() {
       if (spyTicking) return;
@@ -315,13 +295,47 @@ layout: home
       });
     }
 
+    function releasePinnedNav() {
+      if (pinnedNavId !== null) {
+        pinnedNavId = null;
+        scheduleSpy();
+      }
+    }
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+          return;
+        }
+        pinnedNavId = link.getAttribute('data-nav');
+        syncHeaderHeight();
+        setActiveNav(pinnedNavId);
+      });
+    });
+
+    ['wheel', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, releasePinnedNav, { passive: true });
+    });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
+        releasePinnedNav();
+      }
+    });
+
+    function syncHashNav() {
+      var id = window.location.hash ? window.location.hash.slice(1) : '';
+      if (sections.some(function (s) { return s.id === id; })) {
+        pinnedNavId = id;
+      } else {
+        pinnedNavId = null;
+      }
+      scheduleSpy();
+    }
+
     window.addEventListener('scroll', scheduleSpy, { passive: true });
     window.addEventListener('resize', scheduleSpy, { passive: true });
-    window.addEventListener('hashchange', function () {
-      var id = window.location.hash ? window.location.hash.slice(1) : '';
-      if (sections.some(function (s) { return s.id === id; })) pinnedNavId = id;
-      scheduleSpy();
-    });
+    window.addEventListener('hashchange', syncHashNav);
+    window.addEventListener('popstate', syncHashNav);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(scheduleSpy);
     }

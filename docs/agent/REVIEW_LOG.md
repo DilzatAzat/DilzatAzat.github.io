@@ -310,3 +310,12 @@
 - Set `rolanddilzat@gmail.com` as primary email (Hero envelope icon, JSON-LD, `_config.yml`) and `dilzat@mail.ustc.edu.cn` as secondary email.
 - Collapsed footer into a single minimal line (`© 2026 Dilzat Azat` on left, subtle muted `rolanddilzat@gmail.com · dilzat@mail.ustc.edu.cn` on right), removing redundant prompt and duplicate GitHub link.
 - Verified with `JEKYLL_ENV=production bundle exec jekyll build`, `git diff --check`, and pushed to `origin/master`.
+
+## 2026-12-25 - Post-release hardening & tri-agent audit fixes
+
+- Self-hosted Latin WOFF2 fonts (`assets/fonts/inter-latin.woff2`, `newsreader-normal-500.woff2`, `newsreader-italic-400.woff2`) and removed render-blocking Google Fonts stylesheet and unused Newsreader 400 normal weight.
+- Updated `images/favicon.svg` with `prefers-color-scheme: dark` media query and reordered `head.html` favicon links so modern browsers select the adaptive SVG.
+- Fixed navigation scroll-spy edge cases: ignored modified/non-primary clicks (`⌘/Ctrl/Shift/Alt/middle-click`), cleared `pinnedNavId` with immediate `scheduleSpy()` on user scroll/key navigation, and synced `popstate`/`hashchange` when returning to an empty hash.
+- Replaced hidden duplicate `<a class="work-media" tabindex="-1" aria-hidden="true">` with non-interactive `<div class="work-media">` preserving descriptive `alt` text; softened dark-mode showcase images (`brightness(0.82) saturate(0.92)`, transparent border).
+- Unified both project link chips to `Project` and `Code` while retaining `Individual Developer` and `Startup Co-founder` badges per user decision; added non-breaking typography (`FSRS‑5`, `USTC Eagle Fund`), USTC SVG viewBox left-edge safety margin, coarse-pointer 40px chip targets, and narrow-mobile (`<= 380px`) stacked footer emails without dangling separator.
+- Removed unused `jekyll-feed` and `jemoji` gems (eliminating empty `_site/feed.xml`), removed dead CSS (`.sr-only`, `.inline-link--action`, `.entry-row__summary`), removed duplicate `_pages/about.md` description and unused `github_handle`, and updated `README.md`, `ROADMAP.md`, and `DECISIONS.md`.

@@ -1,5 +1,32 @@
 /* Dilzat Azat — Warm Editorial Personal Homepage */
 
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/newsreader-normal-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/newsreader-italic-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
   --bg: #f7f4ee;
@@ -99,18 +126,6 @@ img {
 
 html[data-theme="dark"] ::selection {
   background: rgba(143, 191, 172, 0.26);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 .skip-link {
@@ -264,14 +279,6 @@ html[data-theme="dark"] .icon-moon {
 .inline-link:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
-}
-
-.inline-link--action {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: 500;
 }
 
 .sep {
@@ -526,15 +533,6 @@ html[data-theme="dark"] .theme-img--light {
   color: var(--muted);
 }
 
-.entry-row__summary {
-  margin: 10px 0 0;
-  max-width: 66ch;
-  font-size: var(--fs-base);
-  line-height: 1.7;
-  color: var(--ink-secondary);
-  text-wrap: pretty;
-}
-
 /* Projects (bowenxue.me-inspired Clean Editorial Works Layout) */
 .project-list {
   display: flex;
@@ -574,8 +572,12 @@ html[data-theme="dark"] .theme-img--light {
   object-fit: cover;
 }
 
+html[data-theme="dark"] .work-media {
+  border-color: transparent;
+}
+
 html[data-theme="dark"] .work-media img {
-  filter: brightness(0.92);
+  filter: brightness(0.82) saturate(0.92);
 }
 
 .work-head {
@@ -809,7 +811,6 @@ html[data-theme="dark"] .work-media img {
 @media (pointer: coarse) {
   .site-nav a,
   .section__more,
-  .inline-link--action,
   .entry-row__title a {
     display: inline-flex;
     align-items: center;
@@ -828,6 +829,11 @@ html[data-theme="dark"] .work-media img {
   .profile-links a {
     width: 42px;
     height: 42px;
+  }
+
+  .work-links a {
+    min-height: 40px;
+    height: auto;
   }
 }
 
@@ -968,5 +974,15 @@ html[data-theme="dark"] .work-media img {
   .site-footer {
     padding-left: 14px;
     padding-right: 14px;
+  }
+
+  .site-footer__emails {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .site-footer__emails .sep {
+    display: none;
   }
 }
