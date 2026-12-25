@@ -1,0 +1,347 @@
+---
+layout: home
+---
+{% assign h = site.data.home %}
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#education" data-nav="education">Education</a>
+    </nav>
+
+    <div class="site-controls">
+      <button class="control-btn control-btn--icon" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="page-shell" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero__copy">
+      <h1 id="hero-name" class="hero__name">{{ h.profile.name | escape }}</h1>
+
+      <div class="hero__bio">
+        {% for para in h.profile.bio %}
+        <p>{{ para | escape }}</p>
+        {% endfor %}
+        <p class="hero__interests"><strong>{{ h.profile.interests_label | escape }}</strong>{{ h.profile.interests_value | escape }}</p>
+      </div>
+
+      <nav class="profile-links" aria-label="Profiles">
+        <a href="mailto:{{ h.profile.primary_email }}" aria-label="Email ({{ h.profile.primary_email }})" title="{{ h.profile.primary_email }}">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M3.6 4.5h16.8c.88 0 1.6.72 1.6 1.6v.5l-10 6.25L2 6.6v-.5c0-.88.72-1.6 1.6-1.6Zm-1.6 4.45 9.47 5.92a1 1 0 0 0 1.06 0L22 8.95v8.95c0 .88-.72 1.6-1.6 1.6H3.6c-.88 0-1.6-.72-1.6-1.6V8.95Z"/></svg>
+        </a>
+        <a href="{{ h.profile.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12Z"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <figure class="hero__media">
+      <picture>
+        <source srcset="{{ h.profile.portrait | relative_url }}" type="image/webp">
+        <img
+          src="{{ h.profile.portrait_fallback | relative_url }}"
+          alt="{{ h.profile.portrait_alt | escape }}"
+          width="1200"
+          height="900"
+          fetchpriority="high"
+        >
+      </picture>
+    </figure>
+  </section>
+
+  <section id="experience" class="section" aria-labelledby="experience-heading">
+    <div class="section__head">
+      <h2 id="experience-heading" class="section__title">Experience</h2>
+    </div>
+    <div class="entry-list">
+      {% for item in h.experience %}
+      <article class="entry-row">
+        {% if item.logo_light %}
+        <div class="org-mark {{ item.logo_class | default: 'org-mark--emblem' }}" aria-hidden="true">
+          <img class="theme-img--light" src="{{ item.logo_light | relative_url }}?v=3" alt="" width="{{ item.logo_width | default: 60 }}" height="{{ item.logo_height | default: 60 }}" loading="lazy">
+          <img class="theme-img--dark" src="{{ item.logo_dark | default: item.logo_light | relative_url }}?v=3" alt="" width="{{ item.logo_width | default: 60 }}" height="{{ item.logo_height | default: 60 }}" loading="lazy">
+        </div>
+        {% endif %}
+        <div class="entry-row__content">
+          <div class="entry-row__top">
+            <h3 class="entry-row__title">
+              {% if item.url %}
+              <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.org | escape }}</a>
+              {% else %}
+              <span>{{ item.org | escape }}</span>
+              {% endif %}
+            </h3>
+            {% if item.period %}
+            <span class="entry-row__period">{{ item.period | escape }}</span>
+            {% endif %}
+          </div>
+          <p class="entry-row__role">{{ item.role | escape }}</p>
+          {% if item.summary %}
+          <p class="entry-row__summary">{{ item.summary | escape }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="projects" class="section" aria-labelledby="projects-heading">
+    <div class="section__head">
+      <h2 id="projects-heading" class="section__title">Projects</h2>
+      <a class="section__more" href="{{ h.profile.github_url }}" target="_blank" rel="noopener noreferrer">All projects on GitHub</a>
+    </div>
+
+    <div class="project-list">
+      {% for project in h.projects %}
+      <article class="work" aria-labelledby="work-{{ project.id }}">
+        <a class="work-media" href="{{ project.primary_url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img
+            src="{{ project.image | relative_url }}"
+            alt="{{ project.image_alt | escape }}"
+            width="{{ project.image_width }}"
+            height="{{ project.image_height }}"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+
+        <div class="work-head">
+          <div class="work-title">
+            <h3 id="work-{{ project.id }}"><a href="{{ project.primary_url }}" target="_blank" rel="noopener noreferrer">{{ project.name | escape }}</a></h3>
+            {% if project.badge %}
+            <span class="work-badge">{{ project.badge | escape }}</span>
+            {% endif %}
+          </div>
+          {% if project.subtitle %}
+          <p class="work-subtitle">{{ project.subtitle | escape }}</p>
+          {% endif %}
+        </div>
+
+        <div class="work-body">
+          {% if project.credit_self %}
+          <p class="work-credit"><strong>{{ project.credit_self | escape }}</strong>{{ project.credit_rest | escape }}</p>
+          {% endif %}
+          <p class="work-description">{{ project.description | escape }}</p>
+          <p class="work-links">
+            {% for link in project.links %}
+            <a
+              href="{{ link.url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="{{ link.label | escape }} — {{ project.name | escape }}"
+            >{{ link.label | escape }}</a>
+            {% endfor %}
+          </p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="education" class="section" aria-labelledby="education-heading">
+    <div class="section__head">
+      <h2 id="education-heading" class="section__title">Education</h2>
+    </div>
+    <div class="edu-list">
+      {% for edu in h.education %}
+      <div class="edu-block">
+        <div class="org-mark org-mark--seal" aria-hidden="true">
+          <img class="theme-img--light" src="{{ edu.emblem_light | relative_url }}?v=2" alt="" width="68" height="68" loading="lazy">
+          <img class="theme-img--dark" src="{{ edu.emblem_dark | default: edu.emblem_light | relative_url }}?v=2" alt="" width="68" height="68" loading="lazy">
+        </div>
+        <div class="edu-block__content">
+          <h3 class="edu-block__school">{{ edu.school | escape }}</h3>
+          <ul class="edu-degrees">
+            {% for deg in edu.degrees %}
+            <li class="edu-degree">
+              <span class="edu-degree__title">{{ deg.degree | escape }}</span>
+              <span class="edu-degree__period">{{ deg.period }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__prompt">You can reach me by email.</p>
+    <div class="site-footer__links">
+      <a class="inline-link" href="mailto:{{ h.profile.primary_email }}">{{ h.profile.primary_email }}</a>
+      <a class="inline-link" href="mailto:{{ h.profile.secondary_email }}">{{ h.profile.secondary_email }}</a>
+      <a class="inline-link" href="{{ h.profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <p class="site-footer__meta">© 2026 Dilzat Azat</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var header = document.getElementById('site-header');
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeMeta = document.getElementById('theme-color-meta');
+
+    function syncHeaderHeight() {
+      if (!header) return 60;
+      var h = Math.ceil(header.getBoundingClientRect().height);
+      root.style.setProperty('--header-h', h + 'px');
+      return h;
+    }
+
+    function updateThemeButtonLabel() {
+      if (!themeBtn) return;
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      var text = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+      themeBtn.setAttribute('aria-label', text);
+      themeBtn.setAttribute('title', text);
+    }
+
+    function applyTheme(theme, persist) {
+      root.setAttribute('data-theme', theme);
+      if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#171512' : '#f7f4ee');
+      updateThemeButtonLabel();
+      if (persist) {
+        try { localStorage.setItem('dilzat-theme', theme); } catch (e) {}
+      }
+    }
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark', true);
+      });
+    }
+
+    var darkQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    if (darkQuery && darkQuery.addEventListener) {
+      darkQuery.addEventListener('change', function () {
+        requestAnimationFrame(updateThemeButtonLabel);
+      });
+    }
+
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+    var sections = navLinks.map(function (link) {
+      return document.getElementById(link.getAttribute('data-nav'));
+    }).filter(Boolean);
+    var pinnedNavId = null;
+
+    function setActiveNav(activeId) {
+      navLinks.forEach(function (link) {
+        var match = link.getAttribute('data-nav') === activeId;
+        link.classList.toggle('is-active', match);
+        if (match) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateNavSpy() {
+      var scrollY = window.scrollY;
+      if (header) header.classList.toggle('is-scrolled', scrollY > 10);
+      if (!sections.length) return;
+      var headerH = syncHeaderHeight();
+      var readingLine = headerH + 44;
+      var docHeight = document.documentElement.scrollHeight;
+      var canScroll = docHeight > window.innerHeight + 8;
+      var rects = sections.map(function (sec) { return { id: sec.id, rect: sec.getBoundingClientRect() }; });
+
+      if (pinnedNavId) {
+        var pinned = rects.find(function (r) { return r.id === pinnedNavId; });
+        if (pinned && pinned.rect.top < window.innerHeight && pinned.rect.bottom > headerH) {
+          setActiveNav(pinnedNavId);
+          return;
+        }
+        pinnedNavId = null;
+      }
+
+      if (canScroll && (scrollY + window.innerHeight) >= (docHeight - 8)) {
+        var last = rects[rects.length - 1];
+        if (last.rect.top < window.innerHeight && last.rect.bottom > headerH) {
+          setActiveNav(last.id);
+          return;
+        }
+      }
+      if (rects[0].rect.top > readingLine) {
+        setActiveNav(null);
+        return;
+      }
+      var currentId = rects[0].id;
+      for (var i = 0; i < rects.length; i++) {
+        if (rects[i].rect.top <= readingLine) {
+          currentId = rects[i].id;
+        }
+      }
+      setActiveNav(currentId);
+    }
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        pinnedNavId = link.getAttribute('data-nav');
+        syncHeaderHeight();
+        setActiveNav(pinnedNavId);
+      });
+    });
+
+    ['wheel', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, function () { pinnedNavId = null; }, { passive: true });
+    });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'PageDown' || e.key === 'PageUp' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
+        pinnedNavId = null;
+      }
+    });
+
+    var spyTicking = false;
+    function scheduleSpy() {
+      if (spyTicking) return;
+      spyTicking = true;
+      requestAnimationFrame(function () {
+        spyTicking = false;
+        updateNavSpy();
+      });
+    }
+
+    window.addEventListener('scroll', scheduleSpy, { passive: true });
+    window.addEventListener('resize', scheduleSpy, { passive: true });
+    window.addEventListener('hashchange', function () {
+      var id = window.location.hash ? window.location.hash.slice(1) : '';
+      if (sections.some(function (s) { return s.id === id; })) pinnedNavId = id;
+      scheduleSpy();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleSpy);
+    }
+
+    document.addEventListener('focusin', function (e) {
+      if (!header || !e.target || header.contains(e.target)) return;
+      var headerH = syncHeaderHeight();
+      var rect = e.target.getBoundingClientRect();
+      if (rect.top >= 0 && rect.top < headerH + 8) {
+        window.scrollBy(0, rect.top - headerH - 16);
+      }
+    });
+
+    if (window.location.hash) {
+      var initId = window.location.hash.slice(1);
+      if (sections.some(function (s) { return s.id === initId; })) pinnedNavId = initId;
+    }
+
+    updateThemeButtonLabel();
+    updateNavSpy();
+  })();
+</script>

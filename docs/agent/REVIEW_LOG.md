@@ -225,3 +225,82 @@
 - Live HTTPS checks returned `200` for `/`, `/learn/`, `/learn/python/`, the Engineering & Agent for AI course home, and the representative Harness/Subagents lesson. `www.dilzat.com` redirects to `https://dilzat.com/`; both HTTP hostnames return the expected HTTPS `301` redirect. Page markers for the homepage, Python course, Engineering course, and Harness lesson are present.
 - `git ls-remote origin refs/heads/master` resolves to `e881580e711758337c0a954836f520d880fa5fc1`. No global/system proxy, DNS, firewall, or TLS configuration changed; the command-scoped local proxy remains required for GitHub API/Git operations.
 - Verification preserved the unrelated unstaged `talkmap_out.ipynb` change.
+
+## 2026-12-24 - Minimal editorial homepage redesign & repository cleanup
+
+- Removed legacy `_learning/` courses, `docs/engineering-agent-template/`, and all unused AcademicPages template files (dummy `_posts/`, `_publications/`, `_talks/`, `files/`, `talkmap*`, `markdown_generator/`, `scripts/`, `_sass/`, unused `_pages/`, `_layouts/`, `_includes/`, `assets/js/`, `assets/fonts/`, and unused images) per explicit user request.
+- Simplified `_config.yml` and added `_data/home.yml` as the single bilingual (EN/ZH) data source for Hero, Updates, Experience (VAST / Tripo AI internship & Peture co-founder), Selected Projects (PaperVocab & Peture), Education (USTC B.S. & admitted M.S.), and Contact.
+- Built minimal `_layouts/home.html`, `_layouts/homepage.html`, `_includes/head.html`, `_includes/seo.html` (Open Graph + Twitter Card + Schema.org JSON-LD), `_pages/404.md`, and upgraded `assets/css/home.css` with a 960px warm editorial canvas, light/dark themes, sticky nav with active section highlighting, `localStorage` persistence for language and theme, one-click copy email, and responsive tablet/mobile breakpoints.
+- Compressed homepage images to WebP (`peture-product-overview.webp` reduced from 1.3 MB to 58 KB; `papervocab-social-card.webp` 39 KB; `dilzat-portrait.webp` 47 KB).
+- Verification: Ruby YAML parsing, Liquid tag balance, asset existence checks, `node --check` on inline JS, `git diff --check`, and headless Chrome 159 visual verification across EN, ZH, dark mode, and tablet viewports passed. Local Ruby 2.6 does not include Jekyll 3.9, so full `bundle exec jekyll build` was not executed locally and will run in GitHub Actions (Ruby 3.1) when the user pushes.
+
+## 2026-12-24 - Local Ruby 3.3 & Jekyll build verification
+
+- Installed Homebrew `ruby@3.3` (`3.3.14`) and bundled project gems into gitignored `vendor/bundle` (`jekyll 3.10.0`, `github-pages 233`).
+- `JEKYLL_ENV=production bundle exec jekyll build --trace` passed in 0.424s with zero errors.
+- Confirmed `_site/sitemap.xml` lists only `https://dilzat.com/` and `_site/` contains only the homepage, `404.html`, `/about/` redirects, `CNAME`, `assets/css/home.css`, `images/manifest.json`, favicons, and WebP homepage images.
+- Started local live-reload preview server at `http://127.0.0.1:4000/`.
+
+## 2026-12-24 - User feedback refinement (v2 copy & visual cleanup)
+
+- Removed brand green dot, Hero status summary pill, and Updates section/nav link per user feedback.
+- Simplified VAST (Tripo AI) internship entry to concise Developer Intern copy; reframed Peture (智宠合生) around its startup co-founder identity (with USTC Eagle Fund as supporting backing rather than primary framing).
+- Expanded PaperVocab (Rust, 6,300+ offline academic lexicon, BYOK OpenAI/Claude/Gemini, SQLite, FSRS-5 cloze review, Obsidian/Anki export) and Peture (AI Care Assistant, Digital Health Passport & reminders/expense tracking, Growth Diary & AI Creative Studio) with concrete highlights backed by their public product sites/repos.
+- Rewrote Chinese and English prose for natural human tone; disabled oblique italic rendering on Chinese headings/meta (`html[lang="zh-CN"]`).
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build` (0.051s) and Chrome EN/ZH screenshots.
+
+## 2026-12-24 - Tri-agent cross-review (Rounds 1 & 2)
+
+- Installed four review skills across all three agents (`impeccable`, `humanizer-zh`, `web-design-guidelines`, `frontend-design`).
+- Round 1 independent reviews: Claude Code (`T-1224-01`) audited aesthetic craft & bilingual anti-AI-slop copy; Codex (`T-1224-02`) audited Web Design Guidelines, responsive/keyboard/scroll-spy/copy-email logic, and SEO/JSON-LD.
+- Consolidated Round 1 redesign: removed all boxed cards/shadows/card-in-card borders, switched to true warm archival paper (`#f7f4ee` / `#171512`) with AA+ contrast (5.41–15.46:1), removed `.reveal` fade-ins and eyebrow/interest pills, narrowed editorial canvas to 820px, dropped monospace costume, unified Chinese sans headings, merged USTC education block, deduplicated Peture across Bio/Experience/Projects, removed VAST summary bloat, added Skip Link / `:focus-visible` / explicit project image dimensions (0px CLS) / deterministic scroll-spy / clean JSON-LD / bilingual 404.
+- Round 2 cross-review: Claude Code (`T-1224-04`) and Codex (`T-1224-03`) re-verified via Playwright/Chrome and flagged final micro-issues (unconfirmed "上线" wording, "高频需求/平台" phrasing, Chinese heading 600 vs Inter 500 faux-bold, 320px dynamic header height & pinned anchor scroll-spy, isolated `user-select: all` email fallback, fixed-width copy button without wrapping jump, Peture link underline + touch target, shared OS dark-mode listener in `head.html` for 404). All resolved.
+- Final verification: `JEKYLL_ENV=production bundle exec jekyll build --trace` passed; inline JS syntax (`node --check`), JSON-LD cleanliness, live HTTP 200 on `/` and `/404.html`, and `git diff --check` all passed.
+
+## 2026-12-24 - Formal register, logos, and alignment upgrade (v5)
+
+- Removed Quantitative Systems from interests/SEO, added Peture period (`2025.08–2026.06`), unified USTC degree names to `Computer Science`, and removed spare-time open-source mention from Hero bio per user feedback.
+- Upgraded all EN/ZH copy to a restrained, formal written register (avoiding both AI buzzwords and casual spoken phrasing).
+- Added official VAST (`vast-logo.webp`, 1.2 KB) and Peture (`peture-logo.webp`, 5.8 KB) logos at 48px beside Experience entries and enlarged USTC emblem to 52px beside Education.
+- Widened editorial canvas to 940px; aligned Hero portrait flush top-to-bottom with Name/Bio/Links; enlarged project visuals to 380px and centered them vertically against project text blocks.
+- Verified via `JEKYLL_ENV=production bundle exec jekyll build --trace` (0.067s) and Chrome EN/ZH screenshots.
+
+## 2026-12-24 - Projects full-width editorial showcase redesign (v6)
+
+- Redesigned Projects section to full-width showcase visuals (`100%` of the 940px editorial column) stacked cleanly above a single title/meta/links header row and a tight 1–2 sentence technical description.
+- Removed verbose bullet lists from PaperVocab and Peture to let the high-resolution product visuals lead without redundant text.
+- Removed Peture Experience summary so both Experience entries (`VAST (Tripo AI)` and `Peture`) share identical two-line visual weight with vertically centered 48px logos.
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build --trace` (0.054s) and Chrome EN/ZH screenshots.
+
+## 2026-12-25 - English-only homepage simplification
+
+- Removed Chinese language toggle, bilingual `data-en`/`data-zh` attributes, `dilzat-lang` persistence, and `html[lang="zh-CN"]` CSS overrides per user request; site is now a clean English-only personal homepage.
+- Simplified `_data/home.yml` to flat English strings (retaining `alternateName` in Schema.org JSON-LD for search discoverability) and streamlined `_layouts/homepage.html`, `_includes/head.html`, `_includes/seo.html`, and `_pages/404.md`.
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build --trace`, inline JS `node --check`, JSON-LD parsing, live HTTP 200 checks, and `git diff --check`.
+
+## 2026-12-25 - Logo integration & bespoke project showcase upgrade (v7)
+
+- Replaced hardcoded white/black logo boxes across Experience (`VAST`, `Peture`) and Education (`USTC`) with transparent alpha-extracted marks inside a unified 44px warm-paper tile (`var(--surface-subtle)` + `var(--line)`), aligning Experience and Education titles on the exact same vertical axis and adapting cleanly to dark mode.
+- Art-directed two bespoke 16:9 studio showcase visuals (`papervocab-showcase.webp` 48 KB, `peture-showcase.webp` 52 KB, 1440×810) harmonized to the warm archival paper palette; removed superseded marketing cards.
+- Upgraded Projects presentation with an editorial lead thesis, concise prose, and a clean hairline-separated monograph colophon (`Stack / Platform / Role` and `Scope / Support / Role`).
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build --trace` (0.081s) and Chrome Light/Dark full-page screenshots.
+
+## 2026-12-25 - Frameless theme-paired logos & bowenxue.me-modeled Projects (v9)
+
+- Installed `logo-brand-designer` skill across Antigravity, Claude Code, and Codex.
+- Stripped hardcoded white circle, drop shadow, and 167 KB of off-canvas banner paths from `ustc-emblem.svg` (201 KB → 33 KB transparent vector) and generated dark-mode counterpart `ustc-emblem-dark.svg`.
+- Extracted frameless transparent light/dark marks for VAST (`vast-mark*.webp`, 240×72) and Peture (`peture-mark*.webp`, 220×160, dark alpha fringe cleaned), displayed directly on the page background at 56–60px inside a unified 64px column across Experience and Education.
+- Rebuilt Projects to follow `bowenxue.me`'s clean Works architecture: 310px 16:9 left preview, title + role badge (`Individual Developer` / `Startup Co-founder`), subtitle, credit line, concise single-sentence description, and compact chip links (`Project`/`Code`, `Website`/`GitHub`), removing the bottom summary spec bar.
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build --trace` (0.054s) and Chrome Light/Dark full-page screenshots.
+
+## 2026-12-25 - Official Tripo AI V+T logo & enlarged 68px USTC emblem (v10)
+
+- Extracted the iconic V+T geometric mark from the user-supplied official `tripo_icon-text_white_square.png` (1065×1065) via exact white-background alpha unmixing into transparent light (`tripo-mark.webp`, warm charcoal V + Tripo gold T, 5.5 KB) and dark (`tripo-mark-dark.webp`, warm ivory V + Tripo gold T, 5.8 KB) WebP assets.
+- Enlarged USTC emblem to 68×68px (56px mobile) and aligned Experience + Education on a unified 72px mark column.
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build --trace` (0.054s) and Light/Dark Chrome screenshots.
+
+## 2026-12-25 - Final hero icon bar & production release
+
+- Replaced Hero contact line with minimalist solid icon links (Email + GitHub) optically aligned with Hero title/bio and portrait bottom; switched VAST (Tripo AI) logo to pure vector `tripo-mark.svg` / `tripo-mark-dark.svg` extracted from official brand SVG (< 1 KB each).
+- Verified pre-release build (`JEKYLL_ENV=production bundle exec jekyll build --trace`, 0.08s), asset integrity, `CNAME` (`dilzat.com`), `sitemap.xml` (1 URL), JSON-LD validity, and `git diff --check`.
+- Committed and pushed release to `origin/master` upon user approval.

@@ -1,16 +1,48 @@
-{% include base_path %}
-
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="theme-color-meta" content="#f7f4ee">
 
 {% include seo.html %}
 
-<link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  (function () {
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#171512' : '#f7f4ee');
+    }
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('dilzat-theme'); } catch (e) {}
+    var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (darkQuery && darkQuery.matches ? 'dark' : 'light');
+    setTheme(theme);
+
+    if (darkQuery && darkQuery.addEventListener) {
+      darkQuery.addEventListener('change', function (e) {
+        var stored = null;
+        try { stored = localStorage.getItem('dilzat-theme'); } catch (err) {}
+        if (stored !== 'light' && stored !== 'dark') {
+          setTheme(e.matches ? 'dark' : 'light');
+        }
+      });
+    }
+  })();
 </script>
 
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+{% if page.url == '/' %}
+<link rel="preload" as="image" href="{{ site.data.home.profile.portrait | relative_url }}" type="image/webp">
+{% endif %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v=10">
+
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png?v=2' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=2' | relative_url }}">
+<link rel="icon" type="image/png" href="{{ '/images/favicon-32x32.png?v=2' | relative_url }}" sizes="32x32">
+<link rel="icon" type="image/png" href="{{ '/images/favicon-192x192.png?v=2' | relative_url }}" sizes="192x192">
+<link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
+<link rel="icon" href="{{ '/images/favicon.ico?v=2' | relative_url }}">

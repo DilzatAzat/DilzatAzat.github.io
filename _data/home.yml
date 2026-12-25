@@ -1,0 +1,85 @@
+# Homepage content data — edit this file to update dilzat.com
+
+profile:
+  name: "Dilzat Azat"
+  alternate_name: "迪里扎提·阿扎提"
+  portrait: "/images/home/dilzat-portrait.webp"
+  portrait_fallback: "/images/home/dilzat-portrait.jpg"
+  portrait_alt: "Dilzat Azat speaking in a lecture hall"
+  bio:
+    - "I am a fourth-year undergraduate in Computer Science at the University of Science and Technology of China (USTC), and an incoming master's student at the same school. I am currently a developer intern at VAST (Tripo AI) and previously co-founded Peture."
+  interests_label: "Research Interests: "
+  interests_value: "World Models, Large Language Models, and Agentic AI."
+  primary_email: "dilzat@mail.ustc.edu.cn"
+  secondary_email: "rolanddilzat@gmail.com"
+  github_url: "https://github.com/DilzatAzat"
+  github_handle: "DilzatAzat"
+
+experience:
+  - org: "VAST (Tripo AI)"
+    logo_light: "/images/home/tripo-mark.svg"
+    logo_dark: "/images/home/tripo-mark-dark.svg"
+    logo_width: 144
+    logo_height: 131
+    logo_class: "org-mark--tripo"
+    role: "Developer Intern"
+    period: "2026.11–Present"
+  - org: "Peture"
+    logo_light: "/images/home/peture-mark.webp"
+    logo_dark: "/images/home/peture-mark-dark.webp"
+    logo_width: 220
+    logo_height: 160
+    logo_class: "org-mark--emblem"
+    role: "Co-founder"
+    period: "2025.08–2026.06"
+    url: "https://github.com/PetureZCHS"
+
+projects:
+  - id: "papervocab"
+    name: "PaperVocab"
+    badge: "Individual Developer"
+    primary_url: "https://dilzat.com/PaperVocab/"
+    image: "/images/home/papervocab-showcase.webp"
+    image_width: 1440
+    image_height: 810
+    image_alt: "PaperVocab preview showing an academic paper excerpt, floating definition popover, and local vocabulary library"
+    subtitle: "Desktop vocabulary tool for reading English academic papers"
+    credit_self: "Dilzat Azat"
+    credit_rest: ", author and maintainer"
+    description: "Built in Rust for Windows and macOS with an offline dictionary of 6,300+ academic words, optional contextual definitions via OpenAI, Claude, or Gemini, SQLite sentence storage, FSRS-5 review, and Obsidian/Anki export."
+    links:
+      - type: "website"
+        label: "Project"
+        url: "https://dilzat.com/PaperVocab/"
+      - type: "repo"
+        label: "Code"
+        url: "https://github.com/DilzatAzat/PaperVocab"
+  - id: "peture"
+    name: "Peture"
+    badge: "Startup Co-founder"
+    primary_url: "https://peturezchs.github.io/"
+    image: "/images/home/peture-showcase.webp"
+    image_width: 1440
+    image_height: 810
+    image_alt: "Peture preview showing the mobile home screen alongside AI Care Assistant, Health Passport, Daily Wellness, and Growth & Memories cards"
+    subtitle: "AI pet care and digital health records"
+    credit_self: "Dilzat Azat"
+    credit_rest: ", co-founder · Supported by USTC Eagle Fund"
+    description: "Brings AI care consultation, structured health passports, vaccination and medication reminders, growth journals, and pet photo generation into one product."
+    links:
+      - type: "website"
+        label: "Website"
+        url: "https://peturezchs.github.io/"
+      - type: "repo"
+        label: "GitHub"
+        url: "https://github.com/PetureZCHS"
+
+education:
+  - school: "University of Science and Technology of China"
+    emblem_light: "/images/home/ustc-emblem.svg"
+    emblem_dark: "/images/home/ustc-emblem-dark.svg"
+    degrees:
+      - degree: "M.S. in Computer Science (Incoming)"
+        period: "2027–2030"
+      - degree: "B.S. in Computer Science"
+        period: "2023–2027"
