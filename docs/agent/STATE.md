@@ -3,7 +3,7 @@
 ```yaml
 current_phase: RELEASED
 current_task: Harden homepage performance, accessibility, scroll-spy, and cleanup
-last_completed_task: Removed project subtitle and credit lines per user screenshot feedback
+last_completed_task: Refined Peture positioning and technical description from PetureZCHS/Peture develop branch
 build_status: passed (Ruby 3.3.14, Jekyll 3.10.0, 0.039s)
 known_problems: []
 next_recommended_task: None; update _data/home.yml as new projects, links, or publications are added

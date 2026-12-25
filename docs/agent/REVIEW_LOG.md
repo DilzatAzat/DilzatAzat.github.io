@@ -323,3 +323,4 @@
 ## 2026-12-25 - Remove project subtitle and credit lines
 
 - Removed `subtitle` and `credit` lines from both `PaperVocab` and `Peture` in `_data/home.yml`, `_layouts/homepage.html`, and `assets/css/home.css` per user screenshot feedback, keeping title + role badge, description, and `Project`/`Code` chips.
+- Refined `Peture` description grounded in `PetureZCHS/Peture` (`develop`) to clarify its positioning and architecture (cross-platform Flutter mobile app with Supabase Edge Functions and Dify AI workflows covering AI care consultation, medical records, reminders, expense tracking, AI growth diaries, styled photo generation, and topic communities).

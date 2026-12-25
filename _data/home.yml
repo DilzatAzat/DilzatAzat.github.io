@@ -58,7 +58,7 @@ projects:
     image_width: 1440
     image_height: 810
     image_alt: "Peture preview showing the mobile home screen alongside AI Care Assistant, Health Passport, Daily Wellness, and Growth & Memories cards"
-    description: "Brings AI care consultation, structured health passports, vaccination and medication reminders, growth journals, and pet photo generation into one product."
+    description: "Cross-platform mobile app for pet health management and community, built with Flutter, Supabase Edge Functions, and Dify AI workflows. Combines AI care consultation, medical records, reminders, expense tracking, AI growth diaries, styled photo generation, and topic communities."
     links:
       - type: "website"
         label: "Project"
