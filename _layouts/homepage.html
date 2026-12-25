@@ -118,15 +118,9 @@ layout: home
             <span class="work-badge">{{ project.badge | escape }}</span>
             {% endif %}
           </div>
-          {% if project.subtitle %}
-          <p class="work-subtitle">{{ project.subtitle | escape }}</p>
-          {% endif %}
         </div>
 
         <div class="work-body">
-          {% if project.credit_self %}
-          <p class="work-credit"><strong>{{ project.credit_self | escape }}</strong>{{ project.credit_rest | escape }}</p>
-          {% endif %}
           <p class="work-description">{{ project.description | escape }}</p>
           <p class="work-links">
             {% for link in project.links %}

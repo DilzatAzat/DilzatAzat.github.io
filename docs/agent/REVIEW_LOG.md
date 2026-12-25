@@ -319,3 +319,7 @@
 - Replaced hidden duplicate `<a class="work-media" tabindex="-1" aria-hidden="true">` with non-interactive `<div class="work-media">` preserving descriptive `alt` text; softened dark-mode showcase images (`brightness(0.82) saturate(0.92)`, transparent border).
 - Unified both project link chips to `Project` and `Code` while retaining `Individual Developer` and `Startup Co-founder` badges per user decision; added non-breaking typography (`FSRS‑5`, `USTC Eagle Fund`), USTC SVG viewBox left-edge safety margin, coarse-pointer 40px chip targets, and narrow-mobile (`<= 380px`) stacked footer emails without dangling separator.
 - Removed unused `jekyll-feed` and `jemoji` gems (eliminating empty `_site/feed.xml`), removed dead CSS (`.sr-only`, `.inline-link--action`, `.entry-row__summary`), removed duplicate `_pages/about.md` description and unused `github_handle`, and updated `README.md`, `ROADMAP.md`, and `DECISIONS.md`.
+
+## 2026-12-25 - Remove project subtitle and credit lines
+
+- Removed `subtitle` and `credit` lines from both `PaperVocab` and `Peture` in `_data/home.yml`, `_layouts/homepage.html`, and `assets/css/home.css` per user screenshot feedback, keeping title + role badge, description, and `Project`/`Code` chips.

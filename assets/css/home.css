@@ -629,29 +629,8 @@ html[data-theme="dark"] .work-media img {
   line-height: 1;
 }
 
-.work-subtitle {
-  margin: 5px 0 0;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-  text-wrap: balance;
-}
-
-.work-credit {
-  margin: 9px 0 0;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.work-credit strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-
 .work-description {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: 15px;
   line-height: 1.66;
   color: var(--ink-secondary);
@@ -662,7 +641,7 @@ html[data-theme="dark"] .work-media img {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 14px 0 0;
+  margin: 16px 0 0;
 }
 
 .work-links a {
