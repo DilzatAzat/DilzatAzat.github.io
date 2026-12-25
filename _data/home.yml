@@ -42,7 +42,7 @@ projects:
     image_width: 1440
     image_height: 810
     image_alt: "PaperVocab preview showing an academic paper excerpt, floating definition popover, and local vocabulary library"
-    description: "Built in Rust for Windows and macOS with an offline dictionary of 6,300+ academic words, optional contextual definitions via OpenAI, Claude, or Gemini, SQLite sentence storage, FSRS‑5 review, and Obsidian/Anki export."
+    description: "Turns fleeting lookups in English research papers into durable memory by anchoring terms to source sentences and paper history for FSRS‑5 cloze review. Built in Rust and Tauri with a 6,300+ offline academic lexicon, optional LLM sense disambiguation, SQLite, and Obsidian/Anki sync."
     links:
       - type: "website"
         label: "Project"
@@ -58,7 +58,7 @@ projects:
     image_width: 1440
     image_height: 810
     image_alt: "Peture preview showing the mobile home screen alongside AI Care Assistant, Health Passport, Daily Wellness, and Growth & Memories cards"
-    description: "Cross-platform mobile app for pet health management and community, built with Flutter, Supabase Edge Functions, and Dify AI workflows. Combines AI care consultation, medical records, reminders, expense tracking, AI growth diaries, styled photo generation, and topic communities."
+    description: "AI pet-healthcare startup backed by the USTC Eagle Fund, addressing fragmented medical records and home-triage anxiety. Shaped the business plan and built core Flutter and Supabase systems for digital pet passports, account identity and data-purge compliance, telemetry, and mobile release."
     links:
       - type: "website"
         label: "Project"
