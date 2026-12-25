@@ -177,13 +177,12 @@ layout: home
 
 <footer id="contact" class="site-footer">
   <div class="site-footer__inner">
-    <p class="site-footer__prompt">You can reach me by email.</p>
-    <div class="site-footer__links">
-      <a class="inline-link" href="mailto:{{ h.profile.primary_email }}">{{ h.profile.primary_email }}</a>
-      <a class="inline-link" href="mailto:{{ h.profile.secondary_email }}">{{ h.profile.secondary_email }}</a>
-      <a class="inline-link" href="{{ h.profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <span class="site-footer__meta">© 2026 Dilzat Azat</span>
+    <div class="site-footer__emails">
+      <a href="mailto:{{ h.profile.primary_email }}">{{ h.profile.primary_email }}</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href="mailto:{{ h.profile.secondary_email }}">{{ h.profile.secondary_email }}</a>
     </div>
-    <p class="site-footer__meta">© 2026 Dilzat Azat</p>
   </div>
 </footer>
 

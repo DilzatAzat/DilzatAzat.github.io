@@ -304,3 +304,9 @@
 - Replaced Hero contact line with minimalist solid icon links (Email + GitHub) optically aligned with Hero title/bio and portrait bottom; switched VAST (Tripo AI) logo to pure vector `tripo-mark.svg` / `tripo-mark-dark.svg` extracted from official brand SVG (< 1 KB each).
 - Verified pre-release build (`JEKYLL_ENV=production bundle exec jekyll build --trace`, 0.08s), asset integrity, `CNAME` (`dilzat.com`), `sitemap.xml` (1 URL), JSON-LD validity, and `git diff --check`.
 - Committed and pushed release to `origin/master` upon user approval.
+
+## 2026-12-25 - Minimal single-line footer & Gmail primary email
+
+- Set `rolanddilzat@gmail.com` as primary email (Hero envelope icon, JSON-LD, `_config.yml`) and `dilzat@mail.ustc.edu.cn` as secondary email.
+- Collapsed footer into a single minimal line (`© 2026 Dilzat Azat` on left, subtle muted `rolanddilzat@gmail.com · dilzat@mail.ustc.edu.cn` on right), removing redundant prompt and duplicate GitHub link.
+- Verified with `JEKYLL_ENV=production bundle exec jekyll build`, `git diff --check`, and pushed to `origin/master`.
