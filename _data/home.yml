@@ -5,7 +5,7 @@ profile:
   alternate_name: "迪里扎提·阿扎提"
   portrait: "/images/home/dilzat-portrait.webp"
   portrait_fallback: "/images/home/dilzat-portrait.jpg"
-  portrait_alt: "Dilzat Azat speaking in a lecture hall"
+  portrait_alt: "Portrait of Dilzat Azat"
   bio:
     - "I am a fourth-year undergraduate in Computer Science at the University of Science and Technology of China (USTC), and an incoming master's student at the same school. I am currently a developer intern at VAST (Tripo AI) and previously co-founded Peture."
   interests_label: "Research Interests: "

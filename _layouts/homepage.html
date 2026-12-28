@@ -46,12 +46,12 @@ layout: home
 
     <figure class="hero__media">
       <picture>
-        <source srcset="{{ h.profile.portrait | relative_url }}" type="image/webp">
+        <source srcset="{{ h.profile.portrait | relative_url }}?v=2" type="image/webp">
         <img
-          src="{{ h.profile.portrait_fallback | relative_url }}"
+          src="{{ h.profile.portrait_fallback | relative_url }}?v=2"
           alt="{{ h.profile.portrait_alt | escape }}"
-          width="1200"
-          height="900"
+          width="1080"
+          height="1224"
           fetchpriority="high"
         >
       </picture>

@@ -325,3 +325,7 @@
 - Removed `subtitle` and `credit` lines from both `PaperVocab` and `Peture` in `_data/home.yml`, `_layouts/homepage.html`, and `assets/css/home.css` per user screenshot feedback, keeping title + role badge, description, and `Project`/`Code` chips.
 - Refined `Peture` description grounded in `PetureZCHS/Peture` (`develop`) to clarify its positioning and architecture (cross-platform Flutter mobile app with Supabase Edge Functions and Dify AI workflows covering AI care consultation, medical records, reminders, expense tracking, AI growth diaries, styled photo generation, and topic communities).
 - Rewrote both `PaperVocab` and `Peture` descriptions to lead with higher-level thesis/venture positioning and frame `Peture` from a founder/CEO perspective (product strategy, USTC Eagle Fund seed financing, and team execution shipping AI triage, digital health passports, care reminders, nutrition and expense tracking, AI growth diaries and photo studio, community, and in-app commerce on Flutter, Supabase, and LLMs).
+
+## 2026-12-28 - Hero portrait update
+
+- Replaced `images/home/dilzat-portrait.webp` and `images/home/dilzat-portrait.jpg` (`1080×1224`) with the new user-provided portrait, updated `width`/`height` attributes, `portrait_alt`, cache-busting query `?v=2`, and `.hero__media img` `object-position` across desktop, tablet, and mobile viewports.
