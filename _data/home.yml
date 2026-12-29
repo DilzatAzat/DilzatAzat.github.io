@@ -40,8 +40,8 @@ projects:
     image: "/images/home/glasspipe-showcase.webp"
     image_width: 1440
     image_height: 810
-    image_alt: "Glasspipe preview showing a source-linked Architecture & Flows graph alongside a verified Agent Run and diff review card"
-    description: "Maps unfamiliar codebases and AI coding-agent runs onto source-linked views of user flows, system architecture, and work phases for scoped change requests and in-place git diff review. Built in TypeScript as a local MCP server with a terminal TUI, VS Code/Cursor sidebar, and inline MCP Apps view."
+    image_alt: "Glasspipe in a VS Code sidebar: the Architecture view with the Code Sandbox module selected, its linked line 127 of server/src/files.ts open in the editor, and a REQ-01 git diff review card with Approve and Send to Chat"
+    description: "Ties user flows, error branches, architecture, and AI agent runs to real source lines, so you can point at a node, request a scoped change, and review git diffs in place. Built in TypeScript for the VS\u00a0Code/Cursor sidebar, AI chat (MCP Apps), and a terminal TUI; read-only, no extra API key."
     links:
       - type: "repo"
         label: "Code"
@@ -53,7 +53,7 @@ projects:
     image: "/images/home/papervocab-showcase.webp"
     image_width: 1440
     image_height: 810
-    image_alt: "PaperVocab preview showing an academic paper excerpt, floating definition popover, and local vocabulary library"
+    image_alt: "PaperVocab capture popup defining residual from the Attention Is All You Need paper with an encounter record across two papers, beside an FSRS-5 review card showing the source sentence and Again, Hard, Good, and Easy ratings"
     description: "Turns fleeting lookups in English research papers into durable memory by anchoring terms to source sentences and paper history for FSRS‑5 cloze review. Built in Rust and Tauri with a 6,300+ offline academic lexicon, optional LLM sense disambiguation, SQLite, and Obsidian/Anki sync."
     links:
       - type: "website"
