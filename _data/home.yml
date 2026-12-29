@@ -68,7 +68,7 @@ projects:
     image: "/images/home/peture-showcase.webp"
     image_width: 1440
     image_height: 810
-    image_alt: "Peture preview showing the mobile home screen alongside AI Care Assistant, Health Passport, Daily Wellness, and Growth & Memories cards"
+    image_alt: "Peture home screen between an AI triage report with care advice and a digital health passport showing vaccination and checkup records"
     description: "AI pet-healthcare startup tackling fragmented medical records and 24/7 home triage. Led product strategy, USTC Eagle Fund seed financing, and team execution from concept to iOS/Android release, shipping AI triage, digital health passports, care reminders, nutrition and expense tracking, AI growth diaries and photo studio, community, and in-app commerce on Flutter, Supabase, and LLMs."
 
 education:
