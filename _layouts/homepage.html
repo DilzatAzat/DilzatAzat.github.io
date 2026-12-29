@@ -113,7 +113,7 @@ layout: home
 
         <div class="work-head">
           <div class="work-title">
-            <h3 id="work-{{ project.id }}"><a href="{{ project.primary_url }}" target="_blank" rel="noopener noreferrer">{{ project.name | escape }}</a></h3>
+            <h3 id="work-{{ project.id }}">{% if project.primary_url %}<a href="{{ project.primary_url }}" target="_blank" rel="noopener noreferrer">{{ project.name | escape }}</a>{% else %}{{ project.name | escape }}{% endif %}</h3>
             {% if project.badge %}
             <span class="work-badge">{{ project.badge | escape }}</span>
             {% endif %}
@@ -122,6 +122,7 @@ layout: home
 
         <div class="work-body">
           <p class="work-description">{{ project.description | escape }}</p>
+          {% if project.links and project.links.size > 0 %}
           <p class="work-links">
             {% for link in project.links %}
             <a
@@ -132,6 +133,7 @@ layout: home
             >{{ link.label | escape }}</a>
             {% endfor %}
           </p>
+          {% endif %}
         </div>
       </article>
       {% endfor %}

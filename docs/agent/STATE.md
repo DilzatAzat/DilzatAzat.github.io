@@ -3,7 +3,7 @@
 ```yaml
 current_phase: RELEASED
 current_task: Harden homepage performance, accessibility, scroll-spy, and cleanup
-last_completed_task: Replaced Hero portrait photo with new cropped WebP/JPEG assets and adjusted framing
+last_completed_task: Removed all external Peture hyperlinks across Experience and Projects sections
 build_status: passed (Ruby 3.3.14, Jekyll 3.10.0, 0.039s)
 known_problems: []
 next_recommended_task: None; update _data/home.yml as new projects, links, or publications are added

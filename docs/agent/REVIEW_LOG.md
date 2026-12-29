@@ -329,3 +329,7 @@
 ## 2026-12-28 - Hero portrait update
 
 - Replaced `images/home/dilzat-portrait.webp` and `images/home/dilzat-portrait.jpg` (`1080×1224`) with the new user-provided portrait, updated `width`/`height` attributes, `portrait_alt`, cache-busting query `?v=2`, and `.hero__media img` `object-position` across desktop, tablet, and mobile viewports.
+
+## 2026-12-29 - Remove Peture links across Experience and Projects
+
+- Removed `url` from `Peture` under `experience` and removed `primary_url` plus `Project`/`Code` link chips from `Peture` under `projects` in `_data/home.yml` (closed-source startup project), and made `project.primary_url` and `.work-links` conditional in `_layouts/homepage.html` so projects without links render cleanly without empty link markup.
