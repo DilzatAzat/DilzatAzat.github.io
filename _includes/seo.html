@@ -33,9 +33,6 @@
 <meta name="twitter:description" content="{{ seo_description_raw | escape_once }}">
 
 {% if page.url == '/' %}
-{% assign pv = site.data.home.projects | where: "id", "papervocab" | first %}
-{% assign pv_repo = pv.links | where: "type", "repo" | first %}
-{% assign pv_web = pv.links | where: "type", "website" | first %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,16 +65,16 @@
       "sameAs": [
         {{ site.data.home.profile.github_url | jsonify }}
       ]
-    }{% if pv %},
+    }{% for proj in site.data.home.projects %}{% assign proj_repo = proj.links | where: "type", "repo" | first %}{% if proj_repo %}{% assign proj_web = proj.links | where: "type", "website" | first %}{% assign proj_url = proj_web.url | default: proj.primary_url | default: proj_repo.url %},
     {
       "@type": "SoftwareSourceCode",
-      "@id": "{{ seo_url }}/#{{ pv.id }}",
-      "name": {{ pv.name | jsonify }},
-      "description": {{ pv.description | jsonify }},
-      "codeRepository": {{ pv_repo.url | jsonify }},
-      "url": {{ pv_web.url | jsonify }},
+      "@id": "{{ seo_url }}/#{{ proj.id }}",
+      "name": {{ proj.name | jsonify }},
+      "description": {{ proj.description | jsonify }},
+      "codeRepository": {{ proj_repo.url | jsonify }},
+      "url": {{ proj_url | jsonify }},
       "author": { "@id": "{{ seo_url }}/#person" }
-    }{% endif %}
+    }{% endif %}{% endfor %}
   ]
 }
 </script>

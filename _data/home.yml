@@ -33,6 +33,19 @@ experience:
     period: "2025.08–2026.06"
 
 projects:
+  - id: "glasspipe"
+    name: "Glasspipe"
+    badge: "Individual Developer"
+    primary_url: "https://github.com/DilzatAzat/glasspipe"
+    image: "/images/home/glasspipe-showcase.webp"
+    image_width: 1440
+    image_height: 810
+    image_alt: "Glasspipe preview showing a source-linked Architecture & Flows graph alongside a verified Agent Run and diff review card"
+    description: "Maps unfamiliar codebases and AI coding-agent runs onto source-linked views of user flows, system architecture, and work phases for scoped change requests and in-place git diff review. Built in TypeScript as a local MCP server with a terminal TUI, VS Code/Cursor sidebar, and inline MCP Apps view."
+    links:
+      - type: "repo"
+        label: "Code"
+        url: "https://github.com/DilzatAzat/glasspipe"
   - id: "papervocab"
     name: "PaperVocab"
     badge: "Individual Developer"

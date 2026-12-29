@@ -333,3 +333,8 @@
 ## 2026-12-29 - Remove Peture links across Experience and Projects
 
 - Removed `url` from `Peture` under `experience` and removed `primary_url` plus `Project`/`Code` link chips from `Peture` under `projects` in `_data/home.yml` (closed-source startup project), and made `project.primary_url` and `.work-links` conditional in `_layouts/homepage.html` so projects without links render cleanly without empty link markup.
+
+## 2026-12-29 - Add Glasspipe open-source project to homepage
+
+- Added `Glasspipe` (`https://github.com/DilzatAzat/glasspipe`) as the lead entry under `projects` in `_data/home.yml` with a bespoke warm-paper `16:9` studio showcase visual (`images/home/glasspipe-showcase.webp`, `1440×810`) harmonized with `PaperVocab` and `Peture`.
+- Generalized Schema.org JSON-LD `SoftwareSourceCode` generation in `_includes/seo.html` across all open-source projects with repository links (`Glasspipe` and `PaperVocab`).
