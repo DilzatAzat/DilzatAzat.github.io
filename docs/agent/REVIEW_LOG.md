@@ -338,3 +338,9 @@
 
 - Added `Glasspipe` (`https://github.com/DilzatAzat/glasspipe`) as the lead entry under `projects` in `_data/home.yml` with a bespoke warm-paper `16:9` studio showcase visual (`images/home/glasspipe-showcase.webp`, `1440×810`) harmonized with `PaperVocab` and `Peture`.
 - Generalized Schema.org JSON-LD `SoftwareSourceCode` generation in `_includes/seo.html` across all open-source projects with repository links (`Glasspipe` and `PaperVocab`).
+
+## 2026-12-29 - Code-rendered authentic UI showcases for Glasspipe, PaperVocab, and Peture
+
+- Replaced all three AI-illustrated project showcases (`glasspipe-showcase.webp`, `papervocab-showcase.webp`, `peture-showcase.webp`, all `1440×810` 2× supersampled WebP) with precision HTML/CSS/SVG renders built directly from each repository's real UI components, tokens, brand SVGs, and workflows (`glasspipe` VS Code sidebar + `server/src/files.ts:127` source jump + inline `REQ-01` `git diff` review; `PaperVocab v0.4.0` macOS `CapturePopup` with cross-paper encounter timeline + `ReviewPage` FSRS-5 sentence review; `Peture` Flutter liquid-glass `HomeScreen` + `DiagnosticReportCard` + `PetPassportPage`).
+- Reframed `Glasspipe` description in `_data/home.yml` around its source-linked interactive map, scoped node change requests, in-place `git diff` review, and native `VS Code`/Cursor, MCP Apps, and 2D terminal TUI surfaces.
+- Added `?v=2` cache-busting query string to project showcase `<img>` tags in `_layouts/homepage.html` and verified the built homepage across Light and Dark modes prior to pushing to `origin/master`.

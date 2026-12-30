@@ -40,8 +40,8 @@ projects:
     image: "/images/home/glasspipe-showcase.webp"
     image_width: 1440
     image_height: 810
-    image_alt: "Glasspipe in a VS Code sidebar: the Architecture view with the Code Sandbox module selected, its linked line 127 of server/src/files.ts open in the editor, and a REQ-01 git diff review card with Approve and Send to Chat"
-    description: "Ties user flows, error branches, architecture, and AI agent runs to real source lines, so you can point at a node, request a scoped change, and review git diffs in place. Built in TypeScript for the VS\u00a0Code/Cursor sidebar, AI chat (MCP Apps), and a terminal TUI; read-only, no extra API key."
+    image_alt: "Glasspipe in a VS Code sidebar showing the Architecture view with the Code Sandbox module selected, its linked line 127 of server/src/files.ts open in the editor, and an inline REQ-01 git diff review card"
+    description: "Ties user flows, error branches, architecture, and AI agent runs to real source lines so developers can point at any node, queue scoped edits, and review git diffs in place. Built in TypeScript for the VS Code/Cursor sidebar, AI chat (MCP Apps), and a 2D terminal TUI; read-only, no extra API key."
     links:
       - type: "repo"
         label: "Code"
@@ -54,7 +54,7 @@ projects:
     image_width: 1440
     image_height: 810
     image_alt: "PaperVocab capture popup defining residual from the Attention Is All You Need paper with an encounter record across two papers, beside an FSRS-5 review card showing the source sentence and Again, Hard, Good, and Easy ratings"
-    description: "Turns fleeting lookups in English research papers into durable memory by anchoring terms to source sentences and paper history for FSRS‑5 cloze review. Built in Rust and Tauri with a 6,300+ offline academic lexicon, optional LLM sense disambiguation, SQLite, and Obsidian/Anki sync."
+    description: "Turns fleeting lookups in English research papers into durable memory by anchoring terms to source sentences and paper history for FSRS‑5 cloze review. Built in Rust and Tauri with a 6,300+ offline academic lexicon, optional LLM sense disambiguation, SQLite, Obsidian sync, and Anki export."
     links:
       - type: "website"
         label: "Project"
